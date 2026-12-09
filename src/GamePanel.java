@@ -9,10 +9,8 @@ public class GamePanel extends JPanel {
     private final MainWindow mainWindow;
     private final GameEngine engine;
 
-    // Przycisk powrotu do menu rysowany bezpośrednio w polu gry (bez paska menu)
     private final Rectangle menuButtonRect = new Rectangle(30, 25, 190, 55);
 
-    // 3 tory sortownicze na dole ekranu
     private final Rectangle[] trackRects = new Rectangle[]{
             new Rectangle(120, 440, 310, 230),
             new Rectangle(485, 440, 310, 230),
@@ -134,7 +132,6 @@ public class GamePanel extends JPanel {
         showingFeedback = true;
         repaint();
 
-        // Krótka pauza 450 ms na wyświetlenie feedbacku przed kolejną paczką
         Timer feedbackTimer = new Timer(450, e -> {
             showingFeedback = false;
             if (!engine.isSessionFinished()) {
@@ -167,7 +164,6 @@ public class GamePanel extends JPanel {
     }
 
     private void drawTopHud(Graphics2D g2) {
-        // Przycisk MENU w rogu pola graficznego
         boolean hovered = menuButtonRect.contains(hoverPoint);
         g2.setColor(hovered ? new Color(71, 85, 105) : new Color(30, 41, 59));
         g2.fillRoundRect(menuButtonRect.x, menuButtonRect.y, menuButtonRect.width, menuButtonRect.height, 14, 14);
@@ -178,7 +174,6 @@ public class GamePanel extends JPanel {
         g2.setFont(new Font("SansSerif", Font.BOLD, 22));
         drawCenteredString(g2, "← MENU", menuButtonRect);
 
-        // Licznik postępu po prawej stronie
         g2.setColor(new Color(248, 250, 252));
         g2.setFont(new Font("SansSerif", Font.BOLD, 26));
         String progressText = String.format("Paczka: %d / %d",
@@ -188,7 +183,6 @@ public class GamePanel extends JPanel {
     }
 
     private void drawConveyorAndPackage(Graphics2D g2) {
-        // Tło strefy podajnika
         g2.setColor(new Color(30, 41, 59));
         g2.fillRoundRect(430, 95, 420, 270, 24, 24);
         g2.setColor(new Color(71, 85, 105));
@@ -223,7 +217,6 @@ public class GamePanel extends JPanel {
                 break;
         }
 
-        // Napis na paczce z kontrastową podkładką dla pełnej czytelności
         g2.setColor(new Color(15, 23, 42, 220));
         g2.fillRoundRect(centerX - 115, centerY - 12, 230, 48, 12, 12);
 
@@ -247,12 +240,10 @@ public class GamePanel extends JPanel {
             g2.setColor(isHovered ? Color.WHITE : new Color(100, 116, 139));
             g2.drawRoundRect(rect.x, rect.y, rect.width, rect.height, 20, 20);
 
-            // Numer klawisza toru
             g2.setColor(new Color(203, 213, 225));
             g2.setFont(new Font("SansSerif", Font.BOLD, 22));
             drawCenteredString(g2, "TOR [" + (i + 1) + "]", new Rectangle(rect.x, rect.y + 12, rect.width, 32));
 
-            // Wzorzec kształtu i koloru toru
             int iconCenterX = rect.x + rect.width / 2;
             int iconCenterY = rect.y + 110;
             int iconSize = 80;
@@ -268,7 +259,6 @@ public class GamePanel extends JPanel {
                 g2.fillPolygon(xp, yp, 3);
             }
 
-            // Etykieta tekstowa toru
             g2.setColor(Color.WHITE);
             g2.setFont(new Font("SansSerif", Font.BOLD, 26));
             drawCenteredString(g2, refColors[i].label, new Rectangle(rect.x, rect.y + 170, rect.width, 40));
@@ -306,7 +296,9 @@ public class GamePanel extends JPanel {
         g2.drawString("Poprawne decyzje: " + engine.getTotalCorrect() + " / " + engine.getTotalPackages(), leftX, 245);
         g2.drawString("Średni czas reakcji: " + engine.getAverageReactionTimeMs() + " ms", leftX, 295);
         g2.drawString("Zmiany ukrytej reguły: " + engine.getRuleSwitches(), leftX, 345);
-        g2.drawString("Błędy perseweracyjne: " + engine.getPerseverativeErrors() + " (wszystkie błędy: " + engine.getTotalErrors() + ")", leftX, 395);
+        g2.drawString("Błędy: " + engine.getTotalErrors()
+                + " (perseweracyjne: " + engine.getPerseverativeErrors()
+                + ", zwykłe: " + engine.getNonPerseverativeErrors() + ")", leftX, 395);
 
         boolean hovered = finishBackBtn.contains(hoverPoint);
         g2.setColor(hovered ? new Color(59, 130, 246) : new Color(37, 99, 235));

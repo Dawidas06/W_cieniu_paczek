@@ -42,8 +42,9 @@ public class PackageItem {
 
     public enum ErrorType {
         BRAK("Poprawna decyzja"),
-        PERSEWERACYJNY("Błąd perseweracyjny (stara reguła)"),
-        INNY("Błąd losowy");
+        DETEKCJI("Błąd detekcji zmiany reguły (pierwszy sygnał)"),
+        PERSEWERACYJNY("Błąd perseweracyjny (uporczywe stosowanie nieaktualnej reguły)"),
+        INNY("Błąd eksploracyjny / losowy");
 
         public final String description;
 
